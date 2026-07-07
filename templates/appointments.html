@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-warning mb-4">📅 Appointment Booking</h2>
+
+    <!-- ================= FORM ================= -->
+    <div class="card shadow p-4 mb-4">
+
+        <form method="POST">
+
+            <div class="row g-3">
+
+                <!-- Patient -->
+                <div class="col-md-4">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" class="form-control" name="patient" required>
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-4">
+                    <label class="form-label">Department</label>
+                    <select class="form-select" name="department" required>
+                        <option value="">Select Department</option>
+                        <option>Cardiology</option>
+                        <option>General Medicine</option>
+                        <option>Ophthalmology</option>
+                        <option>Dermatology</option>
+                        <option>Orthopedics</option>
+                        <option>ENT</option>
+                        <option>Dental</option>
+                        <option>Pediatrics</option>
+                        <option>Gynecology</option>
+                    </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-4">
+                    <label class="form-label">Appointment Date</label>
+                    <input type="date" class="form-control" name="date" required>
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-4">
+                    <label class="form-label">Appointment Time</label>
+                    <input type="time" class="form-control" name="time" required>
+                </div>
+
+                <!-- Button -->
+                <div class="col-md-4 d-grid">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-warning">
+                        Book Appointment
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <b>Booked Appointments</b>
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-striped table-hover mb-0">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for a in appointments %}
+
+                    <tr>
+                        <td>{{ a[0] }}</td>
+                        <td>{{ a[1] }}</td>
+                        <td>{{ a[2] }}</td>
+                        <td>{{ a[3] }}</td>
+                        <td>{{ a[4] }}</td>
+                        <td>{{ a[5] }}</td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ a[6] }}
+                            </span>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

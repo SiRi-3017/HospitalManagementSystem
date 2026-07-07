@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow p-4">
+
+<h2 class="text-warning">
+
+✏ Edit Doctor
+
+</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Name</label>
+
+<input
+class="form-control"
+name="name"
+value="{{ doctor[1] }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Department</label>
+
+<input
+class="form-control"
+name="department"
+value="{{ doctor[2] }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Specialization</label>
+
+<input
+class="form-control"
+name="specialization"
+value="{{ doctor[3] }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Room</label>
+
+<input
+class="form-control"
+name="room"
+value="{{ doctor[4] }}"
+required>
+
+</div>
+
+<button class="btn btn-success">
+
+Update Doctor
+
+</button>
+
+<a href="/doctors"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

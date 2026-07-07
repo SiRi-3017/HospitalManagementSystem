@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-success mb-4">
+        👨‍⚕️ Doctor Dashboard
+    </h2>
+
+    {% if doctor %}
+
+    <div class="card shadow p-4 mb-4">
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <h5>Name</h5>
+                <p>{{ doctor[1] }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Department</h5>
+                <p>{{ doctor[2] }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Specialization</h5>
+                <p>{{ doctor[3] }}</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Room</h5>
+                <p>{{ doctor[4] }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            Assigned Appointments
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for a in appointments %}
+
+                    <tr>
+
+                        <td>{{ a[1] }}</td>
+                        <td>{{ a[4] }}</td>
+                        <td>{{ a[5] }}</td>
+                        <td>{{ a[6] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-warning">
+
+        Doctor not found.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

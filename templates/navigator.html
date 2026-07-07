@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow-lg p-5">
+
+<h2 class="text-center text-danger">
+
+🧠 Smart Hospital Navigator
+
+</h2>
+
+<form method="POST">
+
+<input
+
+type="text"
+
+class="form-control form-control-lg mt-4"
+
+name="symptom"
+
+placeholder="Enter symptom (Example: fever, eye pain)"
+
+required>
+
+<br>
+
+<button class="btn btn-danger w-100 btn-lg">
+
+Analyze
+
+</button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h3 class="text-success">
+
+Recommendation
+
+</h3>
+
+<div class="alert alert-info">
+
+<h5>
+
+🏥 Department :
+
+{{result[0]}}
+
+</h5>
+
+<h5>
+
+👨‍⚕️ Doctor :
+
+{{result[1]}}
+
+</h5>
+
+<h5>
+
+🚪 Room :
+
+{{result[2]}}
+
+</h5>
+
+<h5>
+
+⚠ Priority :
+
+{{result[3]}}
+
+</h5>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

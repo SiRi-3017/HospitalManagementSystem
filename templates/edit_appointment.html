@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow p-4">
+
+<h2 class="text-warning">
+
+✏ Edit Appointment
+
+</h2>
+
+<form method="POST">
+
+<label>Patient</label>
+
+<input
+class="form-control"
+name="patient"
+value="{{ appointment[1] }}"
+required>
+
+<br>
+
+<label>Doctor</label>
+
+<input
+class="form-control"
+name="doctor"
+value="{{ appointment[2] }}"
+required>
+
+<br>
+
+<label>Department</label>
+
+<input
+class="form-control"
+name="department"
+value="{{ appointment[3] }}"
+required>
+
+<br>
+
+<label>Date</label>
+
+<input
+type="date"
+class="form-control"
+name="date"
+value="{{ appointment[4] }}"
+required>
+
+<br>
+
+<label>Time</label>
+
+<input
+type="time"
+class="form-control"
+name="time"
+value="{{ appointment[5] }}"
+required>
+
+<br>
+
+<label>Status</label>
+
+<select
+class="form-select"
+name="status">
+
+<option {% if appointment[6]=='Pending' %}selected{% endif %}>
+Pending
+</option>
+
+<option {% if appointment[6]=='Confirmed' %}selected{% endif %}>
+Confirmed
+</option>
+
+<option {% if appointment[6]=='Completed' %}selected{% endif %}>
+Completed
+</option>
+
+<option {% if appointment[6]=='Cancelled' %}selected{% endif %}>
+Cancelled
+</option>
+
+</select>
+
+<br>
+
+<button class="btn btn-success">
+
+Update Appointment
+
+</button>
+
+<a href="/appointments"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

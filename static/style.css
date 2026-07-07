@@ -1,0 +1,43 @@
+body{
+    background:#f4f8fb;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.navbar{
+    font-size:18px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.btn{
+    border-radius:10px;
+    font-weight:bold;
+}
+
+footer{
+    margin-top:50px;
+}
+
+.shadow-lg{
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    font-weight:bold;
+}
+
+.table{
+    background:white;
+}
+
+input,select,textarea{
+    border-radius:8px !important;
+}

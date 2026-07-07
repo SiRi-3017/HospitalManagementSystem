@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 250px;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .patients {
+            background: #3498db;
+        }
+
+        .doctors {
+            background: #2ecc71;
+        }
+
+        .appointments {
+            background: #e67e22;
+        }
+
+        .number {
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        table {
+            margin: 50px auto;
+            width: 80%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tr:hover {
+            background: #dff9fb;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        🏥 Hospital Management Dashboard
+    </div>
+
+    <div class="container">
+
+        <div class="card patients">
+            <h2>Patients</h2>
+            <div class="number">{{ counts.patients }}</div>
+        </div>
+
+        <div class="card doctors">
+            <h2>Doctors</h2>
+            <div class="number">{{ counts.doctors }}</div>
+        </div>
+
+        <div class="card appointments">
+            <h2>Appointments</h2>
+            <div class="number">{{ counts.appointments }}</div>
+        </div>
+
+    </div>
+
+    <h2 style="text-align:center; margin-top:40px;">📊 Quick Summary Table</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Total Count</th>
+        </tr>
+        <tr>
+            <td>Patients</td>
+            <td>{{ counts.patients }}</td>
+        </tr>
+        <tr>
+            <td>Doctors</td>
+            <td>{{ counts.doctors }}</td>
+        </tr>
+        <tr>
+            <td>Appointments</td>
+            <td>{{ counts.appointments }}</td>
+        </tr>
+    </table>
+
+</body>
+</html>

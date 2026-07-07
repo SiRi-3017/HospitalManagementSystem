@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white text-center">
+
+            <h2>🆔 Digital Health Passport</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if patient %}
+
+            <div class="row">
+
+                <div class="col-md-8">
+
+                    <h3 class="text-success">{{ patient[1] }}</h3>
+
+                    <hr>
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Patient ID</th>
+                            <td>{{ patient[0] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age</th>
+                            <td>{{ patient[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Gender</th>
+                            <td>{{ patient[3] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Blood Group</th>
+                            <td>{{ patient[4] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Allergies</th>
+                            <td>{{ patient[5] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Current Medications</th>
+                            <td>{{ patient[6] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Emergency Contact</th>
+                            <td>{{ patient[7] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Medical History</th>
+                            <td>{{ patient[8] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <h5 class="text-primary">Patient QR</h5>
+
+                    <!-- Replace with generated QR later -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ patient[0] }}"
+                         class="img-fluid border rounded">
+
+                    <br><br>
+
+                    <span class="badge bg-success fs-6">
+                        Active Patient
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="alert alert-danger">
+
+                Patient not found.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="text-center">
+
+        <a href="/patients" class="btn btn-primary">
+            ← Back to Patients
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
